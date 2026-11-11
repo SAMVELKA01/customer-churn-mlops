@@ -1,0 +1,19 @@
+# =====================================================================
+# Dépendances de développement (pas nécessaires en production / Docker)
+# Installe aussi tout requirements.txt grâce à la ligne -r ci-dessous.
+# =====================================================================
+-r requirements.txt
+
+# --- Tests ---
+pytest==9.2.0
+pytest-cov==7.1.0
+httpx==0.28.1          # requis par fastapi.testclient pour tester l'API
+
+# --- Qualité de code (lint + format, utilisé aussi dans la CI) ---
+ruff==0.17.4
+
+# --- Notebooks (noyau Jupyter pour VS Code) ---
+ipykernel==7.4.0
+
+# --- Téléchargement du dataset depuis Kaggle ---
+kaggle==2.2.5

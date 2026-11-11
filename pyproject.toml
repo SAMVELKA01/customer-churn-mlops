@@ -1,0 +1,30 @@
+# Rend le dossier src/churn installable comme un package Python.
+# Après `pip install -e .`, on peut écrire `from churn import ...`
+# depuis n'importe où : notebooks, API, dashboard, tests.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "churn"
+version = "0.1.0"
+description = "Customer Churn Prediction (Telco) - Machine Learning & MLOps"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# --- Configuration de pytest (étape 12) ---
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+# --- Configuration de ruff (lint) ---
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]

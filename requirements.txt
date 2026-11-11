@@ -1,0 +1,36 @@
+# =====================================================================
+# Dépendances d'exécution : entraînement, API et dashboard
+# ---------------------------------------------------------------------
+# Les versions sont figées (==) volontairement : un modèle sérialisé
+# avec joblib doit être rechargé avec EXACTEMENT les mêmes versions de
+# scikit-learn / xgboost / numpy, sinon il peut refuser de se charger
+# ou produire des prédictions différentes (dans l'API, dans Docker...).
+# =====================================================================
+
+# --- Manipulation de données ---
+numpy==2.5.4
+pandas==3.1.1
+
+# --- Visualisation (EDA, évaluation) ---
+matplotlib==3.11.2
+seaborn==0.13.2
+
+# --- Modélisation et sérialisation ---
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+
+# --- Suivi des expériences ---
+mlflow==3.18.0
+
+# --- API de prédiction ---
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+
+# --- Dashboard (appelle l'API via HTTP) ---
+streamlit==1.67.0
+requests==2.34.2
+
+# --- Configuration (fichier config.yaml) ---
+pyyaml==6.0.3

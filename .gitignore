@@ -1,0 +1,45 @@
+# ---------------- Python ----------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# ---------------- Environnement virtuel ----------------
+.venv/
+venv/
+
+# ---------------- Secrets ----------------
+.env
+kaggle.json
+access_token
+
+# ---------------- Données (jamais dans Git) ----------------
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# ---------------- Modèles sérialisés ----------------
+models/*
+!models/.gitkeep
+
+# ---------------- MLflow ----------------
+mlruns/
+mlartifacts/
+mlflow.db
+
+# ---------------- Notebooks ----------------
+.ipynb_checkpoints/
+
+# ---------------- Tests / qualité ----------------
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------------- IDE / OS ----------------
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
