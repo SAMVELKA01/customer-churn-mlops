@@ -53,18 +53,4 @@ kaggle datasets download -d blastchar/telco-customer-churn -p data/raw --unzip
 
 ## Avancement
 
-- [x] 0. Initialisation du projet
-- [ ] 1. Data Analysis
-- [ ] 2. Data Cleaning
-- [ ] 3. Exploratory Data Analysis
-- [ ] 4. Feature Engineering
-- [ ] 5. Model Training
-- [ ] 6. Model Evaluation
-- [ ] 7. Model Interpretation
-- [ ] 8. MLflow Experiment Tracking
-- [ ] 9. Model Serialization
-- [ ] 10. FastAPI
-- [ ] 11. Streamlit Dashboard
-- [ ] 12. Pytest
-- [ ] 13. Docker
-- [ ] 14. GitHub Actions CI/CD
+Voir la feuille de route détaillée : **[ROADMAP.md](ROADMAP.md)** (phases, composants de chaque étape, état d'avancement).

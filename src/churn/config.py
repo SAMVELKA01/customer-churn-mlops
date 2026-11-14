@@ -22,3 +22,7 @@ PROCESSED_DATA_FILE = PROCESSED_DATA_DIR / "telco_churn_clean.parquet"
 # Colonnes particulières
 TARGET = "Churn"
 ID_COLUMN = "customerID"
+
+# Reproductibilité : même graine = même découpage train/test à chaque exécution
+RANDOM_STATE = 42
+TEST_SIZE = 0.2
