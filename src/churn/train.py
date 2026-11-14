@@ -135,13 +135,56 @@ def build_final_model() -> Pipeline:
     return build_pipeline(model)
 
 
+def fit_final_model(X_train, y_train, X_test, y_test) -> dict:
+    """Démarche complète des étapes 5-6 pour le modèle retenu :
+    seuil choisi sur le train (hors pli), entraînement sur tout le train,
+    évaluation unique sur le test.
+
+    Renvoie le modèle entraîné, le seuil et les métriques.
+    """
+    # Import local : churn.evaluate importe lui-même ce module (CV)
+    from churn.evaluate import compute_metrics, find_best_threshold, get_oof_probas
+
+    oof = get_oof_probas(build_final_model(), X_train, y_train)
+    threshold = find_best_threshold(y_train, oof, criterion="f1")
+
+    model = build_final_model().fit(X_train, y_train)
+    test_proba = model.predict_proba(X_test)[:, 1]
+
+    return {
+        "model": model,
+        "threshold": threshold,
+        "cv_metrics": compute_metrics(y_train, oof, threshold),
+        "test_metrics": compute_metrics(y_test, test_proba, threshold),
+    }
+
+
 if __name__ == "__main__":
+    import argparse
+    import warnings
+
     from churn.data import load_processed_data
     from churn.features import split_features_target, split_train_test
+    from churn.predict import save_model
+
+    parser = argparse.ArgumentParser(description="Entraînement du modèle de churn")
+    parser.add_argument("--compare", action="store_true",
+                        help="comparer les modèles candidats au lieu d'entraîner le modèle final")
+    args = parser.parse_args()
+    warnings.filterwarnings("ignore")
 
     X, y = split_features_target(load_processed_data())
     X_train, X_test, y_train, y_test = split_train_test(X, y)
 
-    results = compare_models(get_models(y_train), X_train, y_train)
-    cols = ["roc_auc", "roc_auc_std", "recall", "precision", "f1", "accuracy", "train_roc_auc"]
-    print(results[cols].round(3).to_string())
+    if args.compare:
+        results = compare_models(get_models(y_train), X_train, y_train)
+        cols = ["roc_auc", "roc_auc_std", "recall", "precision", "f1", "accuracy", "train_roc_auc"]
+        print(results[cols].round(3).to_string())
+    else:
+        result = fit_final_model(X_train, y_train, X_test, y_test)
+        model_path, metadata_path = save_model(
+            result["model"], result["threshold"], result["test_metrics"]
+        )
+        print(f"Modèle entraîné | seuil {result['threshold']} "
+              f"| test ROC-AUC {result['test_metrics']['roc_auc']:.3f}")
+        print(f"Sauvegardé : {model_path.name} + {metadata_path.name} (dossier models/)")

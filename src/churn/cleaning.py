@@ -21,8 +21,10 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
 
     # 1. Supprimer les espaces parasites autour des valeurs texte
     text_cols = df.select_dtypes(exclude="number").columns
+    #    (uniquement sur les valeurs texte : une colonne peut mélanger texte et
+    #    nombres, ex. TotalCharges = "99.5" pour un client et 4200.0 pour un autre)
     for col in text_cols:
-        df[col] = df[col].str.strip()
+        df[col] = df[col].map(lambda v: v.strip() if isinstance(v, str) else v)
 
     # 2. TotalCharges : texte -> nombre.
     #    errors="coerce" transforme les valeurs non convertibles ("") en NaN.
@@ -32,8 +34,11 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     new_customers = df["TotalCharges"].isna() & (df["tenure"] == 0)
     df.loc[new_customers, "TotalCharges"] = 0.0
 
-    # 3. SeniorCitizen : 0/1 -> No/Yes, comme les autres variables binaires
-    df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes"})
+    # 3. SeniorCitizen : 0/1 -> No/Yes, comme les autres variables binaires.
+    #    Seulement si la colonne est encore numérique : on peut ainsi réappliquer
+    #    clean_data sur des données déjà nettoyées sans les abîmer.
+    if pd.api.types.is_numeric_dtype(df["SeniorCitizen"]):
+        df["SeniorCitizen"] = df["SeniorCitizen"].map({0: "No", 1: "Yes"})
 
     # 4. Cible : Yes/No -> 1/0.
     #    La condition permet de nettoyer aussi un client SANS cible

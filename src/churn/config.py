@@ -16,6 +16,9 @@ PROCESSED_DATA_DIR = DATA_DIR / "processed"
 MODELS_DIR = PROJECT_ROOT / "models"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
+MODEL_FILE = MODELS_DIR / "churn_model.joblib"
+MODEL_METADATA_FILE = MODELS_DIR / "churn_model_metadata.json"
+
 RAW_DATA_FILE = RAW_DATA_DIR / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
 PROCESSED_DATA_FILE = PROCESSED_DATA_DIR / "telco_churn_clean.parquet"
 

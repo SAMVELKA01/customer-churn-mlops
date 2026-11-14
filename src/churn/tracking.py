@@ -29,14 +29,8 @@ from churn.config import (
     REGISTERED_MODEL_NAME,
     TEST_SIZE,
 )
-from churn.evaluate import (
-    compute_metrics,
-    find_best_threshold,
-    get_oof_probas,
-    plot_confusion_matrix,
-    plot_roc_pr_calibration,
-)
-from churn.train import build_final_model, compare_models
+from churn.evaluate import plot_confusion_matrix, plot_roc_pr_calibration
+from churn.train import compare_models, fit_final_model
 
 # Types de code que MLflow (format skops) a le droit de recharger.
 # Sécurité : un fichier de modèle ne doit pas pouvoir exécuter du code inconnu.
@@ -96,15 +90,11 @@ def train_and_register(X_train, y_train, X_test, y_test) -> dict:
     with mlflow.start_run(run_name="xgboost-final") as run:
         mlflow.set_tags({**common_tags(), "stage": "final", "model_type": "XGBoost"})
 
-        # 1. Seuil choisi sur le train (hors pli) + métriques de validation croisée
-        oof = get_oof_probas(build_final_model(), X_train, y_train)
-        threshold = find_best_threshold(y_train, oof, criterion="f1")
-        cv_metrics = compute_metrics(y_train, oof, threshold)
-
-        # 2. Entraînement final sur tout le train, évaluation unique sur le test
-        model = build_final_model().fit(X_train, y_train)
+        # 1-2. Seuil (train, hors pli), entraînement final, évaluation sur le test
+        result = fit_final_model(X_train, y_train, X_test, y_test)
+        model, threshold = result["model"], result["threshold"]
+        cv_metrics, test_metrics = result["cv_metrics"], result["test_metrics"]
         test_proba = model.predict_proba(X_test)[:, 1]
-        test_metrics = compute_metrics(y_test, test_proba, threshold)
 
         # 3. Paramètres : hyperparamètres du modèle + seuil de décision
         xgb_params = model.named_steps["model"].get_params()

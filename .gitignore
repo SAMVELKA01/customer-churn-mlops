@@ -21,8 +21,12 @@ data/processed/*
 !data/processed/.gitkeep
 
 # ---------------- Modèles sérialisés ----------------
+# Seul le modèle final (336 Ko) et sa carte d'identité sont versionnés :
+# l'API, Docker et la CI en ont besoin sans avoir accès aux données.
 models/*
 !models/.gitkeep
+!models/churn_model.joblib
+!models/churn_model_metadata.json
 
 # ---------------- MLflow ----------------
 mlruns/
