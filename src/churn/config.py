@@ -26,3 +26,12 @@ ID_COLUMN = "customerID"
 # Reproductibilité : même graine = même découpage train/test à chaque exécution
 RANDOM_STATE = 42
 TEST_SIZE = 0.2
+
+# MLflow : historique des runs dans une base SQLite, fichiers (modèles,
+# figures) dans mlartifacts/. Chemins absolus : le même stockage est utilisé
+# qu'on lance le code depuis la racine, un notebook ou un test.
+MLFLOW_DB_FILE = PROJECT_ROOT / "mlflow.db"
+MLFLOW_TRACKING_URI = f"sqlite:///{MLFLOW_DB_FILE.as_posix()}"
+MLFLOW_ARTIFACTS_DIR = PROJECT_ROOT / "mlartifacts"
+MLFLOW_EXPERIMENT_NAME = "churn-prediction"
+REGISTERED_MODEL_NAME = "churn-model"

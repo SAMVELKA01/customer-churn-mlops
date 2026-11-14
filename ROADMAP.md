@@ -12,15 +12,15 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 3 — Suivi & packaging |
-| **Étape actuelle** | 8. MLflow Experiment Tracking 🟡 (en cours) |
-| **Prochaine étape** | 9. Model Serialization |
-| **Avancement** | 7 étapes sur 14 réalisées (+ initialisation) |
+| **Étape actuelle** | 9. Model Serialization 🟡 (en cours) |
+| **Prochaine étape** | 10. FastAPI (Phase 4) |
+| **Avancement** | 8 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
 Phase 1 ████████ Données               ✅ ✅ ✅ ✅
 Phase 2 ██████ Modélisation            ✅ ✅ ✅
-Phase 3 ████ Suivi & packaging         🟡 ⬜       ◄── VOUS ÊTES ICI
+Phase 3 ████ Suivi & packaging         ✅ 🟡       ◄── VOUS ÊTES ICI
 Phase 4 ████ Mise à disposition        ⬜ ⬜
 Phase 5 ██████ Qualité & industrialis. ⬜ ⬜ ⬜
 Phase 6 ██ Clôture                     ⬜
@@ -118,7 +118,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 
 ## Phase 3 — Suivi & packaging du modèle
 
-### Étape 8 · MLflow Experiment Tracking 🟡
+### Étape 8 · MLflow Experiment Tracking ✅
+- **Résultats** : src/churn/tracking.py (python -m churn.tracking) · expérience churn-prediction : 1 run par modèle candidat + run xgboost-final (paramètres, métriques CV/test, figures, empreinte MD5 des données) · modèle churn-model au registre, alias champion · sérialisation sécurisée skops (types de confiance déclarés) · chemin avec espaces : aucun problème
 - **Composants** :
   - Intégration MLflow dans `train.py` : paramètres, métriques, figures, modèle
   - Stockage local : `sqlite:///mlflow.db` (évite les soucis d'espaces dans le chemin Windows)
@@ -127,7 +128,7 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : expérience, run, artefact, registre de modèles, reproductibilité
 - **Livrable** : historique complet et comparable de tous les entraînements
 
-### Étape 9 · Model Serialization ⬜
+### Étape 9 · Model Serialization 🟡
 - **Composants** :
   - Sauvegarde du **pipeline complet** (préprocesseur + modèle) avec `joblib` dans `models/`
   - Fichier de métadonnées JSON : version, date, métriques, seuil, liste des features, versions des librairies
@@ -215,3 +216,4 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 5. Model Training | 2026-11-14 | `bfb0ab3` |
 | 6. Model Evaluation | 2026-11-14 | `182f75c` |
 | 7. Model Interpretation | 2026-11-14 | `fabba2a` |
+| 8. MLflow Tracking | 2026-11-14 | (ce commit) |
