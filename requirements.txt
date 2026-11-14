@@ -10,6 +10,7 @@
 # --- Manipulation de données ---
 numpy==2.5.4
 pandas==3.1.1
+pyarrow==26.0.1        # lecture/écriture Parquet (données nettoyées)
 
 # --- Visualisation (EDA, évaluation) ---
 matplotlib==3.11.2

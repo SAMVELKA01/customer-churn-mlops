@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from churn.config import RAW_DATA_FILE
+from churn.config import PROCESSED_DATA_FILE, RAW_DATA_FILE
 
 # Schéma attendu du fichier Kaggle (21 colonnes)
 EXPECTED_COLUMNS = [
@@ -40,3 +40,26 @@ def load_raw_data(path: Path | str = RAW_DATA_FILE) -> pd.DataFrame:
         raise ValueError(f"Colonnes manquantes dans {path.name} : {sorted(missing)}")
 
     return df
+
+
+def save_processed_data(df: pd.DataFrame, path: Path | str = PROCESSED_DATA_FILE) -> Path:
+    """Sauvegarde les données nettoyées au format Parquet.
+
+    Parquet conserve les types (float, int, texte) contrairement au CSV,
+    où tout redevient du texte à relire et réinterpréter.
+    """
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    df.to_parquet(path, index=False)
+    return path
+
+
+def load_processed_data(path: Path | str = PROCESSED_DATA_FILE) -> pd.DataFrame:
+    """Lit les données nettoyées produites par `python -m churn.cleaning`."""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(
+            f"Données nettoyées introuvables : {path}\n"
+            "Lance d'abord : python -m churn.cleaning"
+        )
+    return pd.read_parquet(path)

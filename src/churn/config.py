@@ -17,6 +17,7 @@ MODELS_DIR = PROJECT_ROOT / "models"
 FIGURES_DIR = PROJECT_ROOT / "reports" / "figures"
 
 RAW_DATA_FILE = RAW_DATA_DIR / "WA_Fn-UseC_-Telco-Customer-Churn.csv"
+PROCESSED_DATA_FILE = PROCESSED_DATA_DIR / "telco_churn_clean.parquet"
 
 # Colonnes particulières
 TARGET = "Churn"
