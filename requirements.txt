@@ -18,6 +18,7 @@ seaborn==0.13.2
 
 # --- Modélisation et sérialisation ---
 scikit-learn==1.9.1
+scipy==1.18.1          # distributions pour la recherche d'hyperparamètres
 xgboost==3.4.1
 joblib==1.6.0
 

@@ -11,15 +11,15 @@ Elle est mise à jour à chaque étape validée.
 
 | | |
 |---|---|
-| **Phase actuelle** | Phase 1 — Comprendre et préparer les données |
-| **Étape actuelle** | 4. Feature Engineering 🟡 (réalisée, en attente de validation) |
-| **Prochaine étape** | 5. Model Training (Phase 2) |
-| **Avancement** | 4 étapes sur 14 réalisées (+ initialisation) |
+| **Phase actuelle** | Phase 2 — Modélisation |
+| **Étape actuelle** | 5. Model Training 🟡 (réalisée, en attente de validation) |
+| **Prochaine étape** | 6. Model Evaluation |
+| **Avancement** | 5 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
-Phase 1 ████████ Données               ✅ ✅ ✅ 🟡   ◄── VOUS ÊTES ICI
-Phase 2 ██████ Modélisation            ⬜ ⬜ ⬜
+Phase 1 ████████ Données               ✅ ✅ ✅ ✅
+Phase 2 ██████ Modélisation            🟡 ⬜ ⬜     ◄── VOUS ÊTES ICI
 Phase 3 ████ Suivi & packaging         ⬜ ⬜
 Phase 4 ████ Mise à disposition        ⬜ ⬜
 Phase 5 ██████ Qualité & industrialis. ⬜ ⬜ ⬜
@@ -79,7 +79,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 
 ## Phase 2 — Modélisation
 
-### Étape 5 · Model Training ⬜
+### Étape 5 · Model Training ✅
+- **Résultats** : ROC-AUC en CV — baseline 0,500 · Random Forest 0,826 (sur-apprend : 1,000 sur le train) · régression logistique 0,846 · **XGBoost optimisé 0,849 (retenu, recall 0,815)** ; régression logistique gardée comme référence interprétable
 - **Composants** :
   - `src/churn/train.py` : construction des pipelines complets (préprocesseur + modèle)
   - Modèles comparés : **baseline** `DummyClassifier` (référence minimale) → `LogisticRegression` → `RandomForestClassifier` → `XGBClassifier`
@@ -208,4 +209,5 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 1. Data Analysis | 2026-11-11 | `dcf7dc2` |
 | 2. Data Cleaning | 2026-11-14 | `381e957` |
 | 3. EDA | 2026-11-14 | `2097f22` |
-| 4. Feature Engineering | 2026-11-14 | voir log Git |
+| 4. Feature Engineering | 2026-11-14 | `e6d8777` |
+| 5. Model Training | 2026-11-14 | (ce commit) |
