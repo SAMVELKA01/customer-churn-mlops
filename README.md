@@ -51,6 +51,15 @@ Placer `WA_Fn-UseC_-Telco-Customer-Churn.csv` dans `data/raw/` :
 kaggle datasets download -d blastchar/telco-customer-churn -p data/raw --unzip
 ```
 
+## Utilisation
+
+```powershell
+python -m churn.cleaning          # données brutes -> data/processed/
+python -m churn.train             # entraîne et sauvegarde le modèle dans models/
+python -m churn.tracking          # trace les entraînements dans MLflow
+uvicorn api.main:app --reload     # API sur http://127.0.0.1:8000/docs
+```
+
 ## Avancement
 
 Voir la feuille de route détaillée : **[ROADMAP.md](ROADMAP.md)** (phases, composants de chaque étape, état d'avancement).

@@ -114,7 +114,9 @@ class ChurnPredictor:
         if missing:
             raise ValueError(f"Colonnes manquantes : {missing}")
         clean = clean_data(clients)
-        check_clean_data(clean)  # lève une erreur claire si une valeur est invalide
+        # Contrôle des seules colonnes utilisées par le modèle : un customerID ou
+        # un gender absent (facultatifs) ne doit pas bloquer la prédiction.
+        check_clean_data(clean[REQUIRED_COLUMNS])  # erreur claire si une valeur est invalide
         return clean
 
     def risk_level(self, probability: float) -> str:

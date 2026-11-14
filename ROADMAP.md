@@ -12,16 +12,16 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 4 — Mise à disposition |
-| **Étape actuelle** | 10. FastAPI 🟡 (en cours) |
-| **Prochaine étape** | 11. Streamlit Dashboard |
-| **Avancement** | 9 étapes sur 14 réalisées (+ initialisation) |
+| **Étape actuelle** | 11. Streamlit Dashboard 🟡 (en cours) |
+| **Prochaine étape** | 12. Pytest (Phase 5) |
+| **Avancement** | 10 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
 Phase 1 ████████ Données               ✅ ✅ ✅ ✅
 Phase 2 ██████ Modélisation            ✅ ✅ ✅
 Phase 3 ████ Suivi & packaging         ✅ ✅
-Phase 4 ████ Mise à disposition        🟡 ⬜       ◄── VOUS ÊTES ICI
+Phase 4 ████ Mise à disposition        ✅ 🟡       ◄── VOUS ÊTES ICI
 Phase 5 ██████ Qualité & industrialis. ⬜ ⬜ ⬜
 Phase 6 ██ Clôture                     ⬜
 ```
@@ -143,7 +143,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 
 ## Phase 4 — Mise à disposition
 
-### Étape 10 · FastAPI 🟡
+### Étape 10 · FastAPI ✅
+- **Résultats** : `api/main.py` + `api/schemas.py` · 5 endpoints testés (cas valides, 5 cas d'erreur → 422) · `/predict` renvoie probabilité, décision, niveau de risque et 5 facteurs SHAP · résultat identique à `ChurnPredictor` · bug corrigé : `customerID`/`gender` absents bloquaient un lot
 - **Composants** :
   - `api/main.py` : application FastAPI, chargement du modèle au démarrage
   - `api/schemas.py` : schémas **Pydantic** (validation des entrées : types, valeurs autorisées)
@@ -153,7 +154,7 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : API REST, JSON, validation de schéma, codes HTTP
 - **Livrable** : API locale qui renvoie probabilité + décision pour un client
 
-### Étape 11 · Streamlit Dashboard ⬜
+### Étape 11 · Streamlit Dashboard 🟡
 - **Composants** :
   - `app/streamlit_app.py` : formulaire client → appel de l'API → probabilité, niveau de risque, facteurs explicatifs
   - Prédiction par lot : import d'un CSV, téléchargement des résultats
@@ -218,4 +219,5 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 6. Model Evaluation | 2026-11-14 | `182f75c` |
 | 7. Model Interpretation | 2026-11-14 | `fabba2a` |
 | 8. MLflow Tracking | 2026-11-14 | `29217e2` |
-| 9. Model Serialization | 2026-11-14 | (ce commit) |
+| 9. Model Serialization | 2026-11-14 | `d5134fd` |
+| 10. FastAPI | 2026-11-14 | (ce commit) |
