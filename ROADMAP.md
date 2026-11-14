@@ -12,14 +12,14 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 2 — Modélisation |
-| **Étape actuelle** | 5. Model Training 🟡 (réalisée, en attente de validation) |
-| **Prochaine étape** | 6. Model Evaluation |
-| **Avancement** | 5 étapes sur 14 réalisées (+ initialisation) |
+| **Étape actuelle** | 6. Model Evaluation 🟡 et 7. Model Interpretation 🟡 (réalisées, en attente de validation) |
+| **Prochaine étape** | 8. MLflow Experiment Tracking (Phase 3) |
+| **Avancement** | 7 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
 Phase 1 ████████ Données               ✅ ✅ ✅ ✅
-Phase 2 ██████ Modélisation            🟡 ⬜ ⬜     ◄── VOUS ÊTES ICI
+Phase 2 ██████ Modélisation            ✅ 🟡 🟡     ◄── VOUS ÊTES ICI
 Phase 3 ████ Suivi & packaging         ⬜ ⬜
 Phase 4 ████ Mise à disposition        ⬜ ⬜
 Phase 5 ██████ Qualité & industrialis. ⬜ ⬜ ⬜
@@ -91,7 +91,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : baseline, sur-apprentissage (*overfitting*), validation croisée, hyperparamètres
 - **Livrable** : tableau comparatif des modèles et choix argumenté d'un modèle
 
-### Étape 6 · Model Evaluation ⬜
+### Étape 6 · Model Evaluation 🟡
+- **Résultats** : test ROC-AUC **0,848** (CV 0,849 → bonne généralisation) · seuil **0,31** (F1 max, hors pli) → recall 0,76, precision 0,53, 38 % de clients signalés · coût des erreurs −63 % vs ne rien faire · **décision révisée** : modèle final sans scale_pos_weight → probabilités calibrées (26,6 % prédit vs 26,5 % réel)
 - **Composants** :
   - `src/churn/evaluate.py` : calcul des métriques et graphiques
   - Métriques : accuracy, **precision, recall, F1**, ROC-AUC, PR-AUC
@@ -102,11 +103,12 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : pourquoi l'accuracy trompe sur des classes déséquilibrées, compromis precision/recall, coût d'un faux négatif (client perdu) vs faux positif (remise inutile)
 - **Livrable** : performances finales sur le test et seuil retenu
 
-### Étape 7 · Model Interpretation ⬜
+### Étape 7 · Model Interpretation 🟡
+- **Résultats** : facteurs dominants = ancienneté, contrat mensuel, fibre optique (permutation + SHAP + EDA concordants) · src/churn/explain.py (	op_factors pour l'API/dashboard) · TotalCharges conservée (redondante mais neutre : 0,8497 vs 0,8499) · recommandations métier rédigées
 - **Composants** :
   - Coefficients de la régression logistique
   - Importance des variables (native XGBoost + **permutation importance**)
-  - **SHAP** (explication globale et par client) — dépendance à ajouter
+  - **SHAP** (explication globale et par client) — shap==0.54.1 ajouté
   - Confrontation avec l'EDA ; décision finale sur `TotalCharges`
   - `notebooks/07_model_interpretation.ipynb`
 - **Concepts** : importance globale vs explication locale, cohérence métier d'un modèle
@@ -210,4 +212,6 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 2. Data Cleaning | 2026-11-14 | `381e957` |
 | 3. EDA | 2026-11-14 | `2097f22` |
 | 4. Feature Engineering | 2026-11-14 | `e6d8777` |
-| 5. Model Training | 2026-11-14 | (ce commit) |
+| 5. Model Training | 2026-11-14 | `bfb0ab3` |
+| 6. Model Evaluation | réalisée le 2026-11-14, à valider | `182f75c` |
+| 7. Model Interpretation | réalisée le 2026-11-14, à valider | (commit étape 7) |
