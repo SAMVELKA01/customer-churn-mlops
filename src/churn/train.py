@@ -114,19 +114,23 @@ def tune_model(name: str, model, X_train, y_train, n_iter: int = 30) -> Randomiz
     return search.fit(X_train, y_train)
 
 
-def build_final_model(y_train: pd.Series) -> Pipeline:
-    """Modèle retenu à l'étape 5 : XGBoost avec les hyperparamètres optimisés.
+def build_final_model() -> Pipeline:
+    """Modèle retenu : XGBoost avec les hyperparamètres optimisés à l'étape 5.
 
     Valeurs trouvées par `tune_model("XGBoost", ...)` (30 essais, CV 5 plis) :
     ROC-AUC en validation croisée 0,849 contre 0,846 pour la régression
-    logistique optimisée (meilleur sur 3 plis sur 5 + 1 égalité, recall 0,815).
+    logistique optimisée (meilleur sur 3 plis sur 5 + 1 égalité).
+
+    Révision de l'étape 6 : SANS `scale_pos_weight`. Le poids donnait le même
+    ROC-AUC (0,849) mais des probabilités surestimées (41 % de risque moyen
+    prédit pour 26,5 % de churn réel). Sans poids, les probabilités sont
+    fiables (26,6 %) et le déséquilibre est géré par le seuil de décision
+    (voir churn.evaluate).
     """
-    neg_pos_ratio = (y_train == 0).sum() / (y_train == 1).sum()
     model = XGBClassifier(
         n_estimators=367, learning_rate=0.0344, max_depth=2, min_child_weight=4,
         subsample=0.7007, colsample_bytree=0.8812,
-        scale_pos_weight=neg_pos_ratio, eval_metric="logloss",
-        n_jobs=-1, random_state=RANDOM_STATE,
+        eval_metric="logloss", n_jobs=-1, random_state=RANDOM_STATE,
     )
     return build_pipeline(model)
 
