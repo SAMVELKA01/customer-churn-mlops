@@ -20,6 +20,9 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+# "." pour importer le package api/, "app" pour importer api_client (dashboard)
+pythonpath = [".", "app"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]
 
 # --- Configuration de ruff (lint) ---
 [tool.ruff]

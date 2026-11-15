@@ -59,6 +59,7 @@ python -m churn.train             # entraîne et sauvegarde le modèle dans mode
 python -m churn.tracking          # trace les entraînements dans MLflow
 uvicorn api.main:app --reload     # API sur http://127.0.0.1:8000/docs
 streamlit run app/streamlit_app.py  # dashboard sur http://localhost:8501 (API lancée)
+pytest                            # lance les 54 tests automatiques
 ```
 
 ## Avancement

@@ -43,7 +43,8 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
     # 4. Cible : Yes/No -> 1/0.
     #    La condition permet de nettoyer aussi un client SANS cible
     #    (cas de l'API, où l'on cherche justement à la prédire).
-    if TARGET in df.columns:
+    #    (Seulement si elle est encore en texte : idempotence, comme SeniorCitizen.)
+    if TARGET in df.columns and not pd.api.types.is_numeric_dtype(df[TARGET]):
         df[TARGET] = df[TARGET].map({"No": 0, "Yes": 1})
 
     return df

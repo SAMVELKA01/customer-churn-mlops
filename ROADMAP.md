@@ -12,9 +12,9 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 5 — Qualité & industrialisation |
-| **Étape actuelle** | 12. Pytest 🟡 (en cours) |
-| **Prochaine étape** | 13. Docker (puis refonte visuelle du dashboard avant déploiement) |
-| **Avancement** | 11 étapes sur 14 réalisées (+ initialisation) |
+| **Étape actuelle** | 13. Docker 🟡 (en cours) |
+| **Prochaine étape** | 14. GitHub Actions CI/CD (et refonte visuelle du dashboard avant déploiement) |
+| **Avancement** | 12 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
@@ -22,7 +22,7 @@ Phase 1 ████████ Données               ✅ ✅ ✅ ✅
 Phase 2 ██████ Modélisation            ✅ ✅ ✅
 Phase 3 ████ Suivi & packaging         ✅ ✅
 Phase 4 ████ Mise à disposition        ✅ ✅ (+ refonte visuelle prévue)
-Phase 5 ██████ Qualité & industrialis. 🟡 ⬜ ⬜     ◄── VOUS ÊTES ICI
+Phase 5 ██████ Qualité & industrialis. ✅ 🟡 ⬜     ◄── VOUS ÊTES ICI
 Phase 6 ██ Clôture                     ⬜
 ```
 
@@ -173,7 +173,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 
 ## Phase 5 — Qualité & industrialisation
 
-### Étape 12 · Pytest 🟡
+### Étape 12 · Pytest ✅
+- **Résultats** : **54 tests** (6 fichiers) en ~20 s, sans le dataset Kaggle · couverture 68 % (100 % schémas/features, 95 % API) · dashboard testé sans API grâce aux *mocks* · **bug trouvé** : `clean_data` réappliqué abîmait `Churn` (corrigé)
 - **Composants** :
   - `tests/conftest.py` : fixtures (petit jeu de données de test, sans dépendre du CSV Kaggle)
   - Tests unitaires : `cleaning`, `features`, `predict`
@@ -182,7 +183,7 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : test unitaire, fixture, test d'intégration, couverture
 - **Livrable** : suite de tests verte, lançable en une commande
 
-### Étape 13 · Docker ⬜
+### Étape 13 · Docker 🟡
 - **Prérequis** : installer **Docker Desktop + WSL2** (absent de la machine actuellement)
 - **Composants** :
   - `Dockerfile` de l'API (image légère, dépendances de production uniquement)
@@ -227,4 +228,5 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 8. MLflow Tracking | 2026-11-14 | `29217e2` |
 | 9. Model Serialization | 2026-11-14 | `d5134fd` |
 | 10. FastAPI | 2026-11-14 | `0f98e82` |
-| 11. Streamlit Dashboard | 2026-11-15 | (ce commit) |
+| 11. Streamlit Dashboard | 2026-11-15 | `0628d72` |
+| 12. Pytest | 2026-11-15 | (ce commit) |
