@@ -11,18 +11,18 @@ Elle est mise à jour à chaque étape validée.
 
 | | |
 |---|---|
-| **Phase actuelle** | Phase 4 — Mise à disposition |
-| **Étape actuelle** | 11. Streamlit Dashboard 🟡 (en cours) |
-| **Prochaine étape** | 12. Pytest (Phase 5) |
-| **Avancement** | 10 étapes sur 14 réalisées (+ initialisation) |
+| **Phase actuelle** | Phase 5 — Qualité & industrialisation |
+| **Étape actuelle** | 12. Pytest 🟡 (en cours) |
+| **Prochaine étape** | 13. Docker (puis refonte visuelle du dashboard avant déploiement) |
+| **Avancement** | 11 étapes sur 14 réalisées (+ initialisation) |
 
 ```
 Phase 0 ██ Initialisation             ✅
 Phase 1 ████████ Données               ✅ ✅ ✅ ✅
 Phase 2 ██████ Modélisation            ✅ ✅ ✅
 Phase 3 ████ Suivi & packaging         ✅ ✅
-Phase 4 ████ Mise à disposition        ✅ 🟡       ◄── VOUS ÊTES ICI
-Phase 5 ██████ Qualité & industrialis. ⬜ ⬜ ⬜
+Phase 4 ████ Mise à disposition        ✅ ✅ (+ refonte visuelle prévue)
+Phase 5 ██████ Qualité & industrialis. 🟡 ⬜ ⬜     ◄── VOUS ÊTES ICI
 Phase 6 ██ Clôture                     ⬜
 ```
 
@@ -154,7 +154,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : API REST, JSON, validation de schéma, codes HTTP
 - **Livrable** : API locale qui renvoie probabilité + décision pour un client
 
-### Étape 11 · Streamlit Dashboard 🟡
+### Étape 11 · Streamlit Dashboard ✅
+- **Résultats** : `app/streamlit_app.py` (3 onglets : un client avec facteurs SHAP et actions de rétention, lot CSV avec export, infos modèle) + `app/api_client.py` (seule partie qui parle à l'API, adresse via `CHURN_API_URL`) · testé avec `AppTest` : formulaire, client fidèle, API éteinte · lot de 7043 clients en ~2 s
 - **Composants** :
   - `app/streamlit_app.py` : formulaire client → appel de l'API → probabilité, niveau de risque, facteurs explicatifs
   - Prédiction par lot : import d'un CSV, téléchargement des résultats
@@ -163,11 +164,16 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : séparation front (Streamlit) / back (API), communication HTTP
 - **Livrable** : dashboard utilisable par un non-développeur
 
+### Étape 11 bis · Refonte visuelle du dashboard ⬜ (prévue avant le déploiement)
+- **Demande** : rendre le dashboard moderne et nettement plus beau avant de le déployer
+- **Forme** : à définir ensemble à la fin du projet (design, mise en page, graphiques)
+- **Contrainte** : garder `app/api_client.py` et les tests du dashboard (étape 12) à jour
+
 ---
 
 ## Phase 5 — Qualité & industrialisation
 
-### Étape 12 · Pytest ⬜
+### Étape 12 · Pytest 🟡
 - **Composants** :
   - `tests/conftest.py` : fixtures (petit jeu de données de test, sans dépendre du CSV Kaggle)
   - Tests unitaires : `cleaning`, `features`, `predict`
@@ -220,4 +226,5 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 7. Model Interpretation | 2026-11-14 | `fabba2a` |
 | 8. MLflow Tracking | 2026-11-14 | `29217e2` |
 | 9. Model Serialization | 2026-11-14 | `d5134fd` |
-| 10. FastAPI | 2026-11-14 | (ce commit) |
+| 10. FastAPI | 2026-11-14 | `0f98e82` |
+| 11. Streamlit Dashboard | 2026-11-15 | (ce commit) |
