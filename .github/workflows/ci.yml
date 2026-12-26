@@ -1,0 +1,109 @@
+# =====================================================================
+# CI/CD : GitHub exécute ce fichier automatiquement à chaque push sur
+# main et à chaque pull request, sur une machine Linux neuve.
+#
+#   1. quality : style du code (ruff) + tests (pytest)
+#   2. docker  : construit les 2 images, démarre l'application et vérifie
+#                qu'elle répond ; sur main, publie les images (GHCR)
+#
+# Si une étape échoue, les suivantes ne sont pas exécutées : une version
+# cassée n'est donc jamais publiée.
+# =====================================================================
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:      # bouton « Run workflow » dans l'onglet Actions
+
+permissions:
+  contents: read          # droits minimaux par défaut
+
+concurrency:              # un nouveau push annule l'exécution précédente d'une PR
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    name: Lint et tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MLFLOW_DISABLE_AGENT_HINT: "1"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Installer les dépendances
+        run: |
+          pip install -r requirements-dev.txt
+          pip install --no-deps -e .
+
+      - name: Style du code (ruff)
+        run: ruff check src api app tests
+
+      - name: Tests et couverture (pytest)
+        run: pytest --cov=churn --cov=api --cov=app --cov-report=term
+
+  docker:
+    name: Images Docker
+    needs: quality        # seulement si les tests passent
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      packages: write     # nécessaire pour publier sur GHCR
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Construire les images
+        run: docker compose build
+
+      - name: Démarrer l'application (attend que les 2 conteneurs soient sains)
+        run: docker compose up -d --wait --wait-timeout 120
+
+      - name: Vérifier l'API et le dashboard
+        run: |
+          curl --fail --silent http://localhost:8000/health
+          curl --fail --silent http://localhost:8501/_stcore/health
+          curl --fail --silent -X POST http://localhost:8000/predict \
+            -H "Content-Type: application/json" \
+            -d '{"SeniorCitizen":1,"Partner":"No","Dependents":"No","tenure":2,
+                 "PhoneService":"Yes","MultipleLines":"No","InternetService":"Fiber optic",
+                 "OnlineSecurity":"No","OnlineBackup":"No","DeviceProtection":"No",
+                 "TechSupport":"No","StreamingTV":"Yes","StreamingMovies":"Yes",
+                 "Contract":"Month-to-month","PaperlessBilling":"Yes",
+                 "PaymentMethod":"Electronic check","MonthlyCharges":95.5,"TotalCharges":190}' \
+            | tee prediction.json
+          python3 -c "import json; r = json.load(open('prediction.json')); assert r['risk_level'] == 'élevé', r"
+
+      - name: Journaux des conteneurs (en cas d'échec)
+        if: failure()
+        run: docker compose logs
+
+      - name: Connexion au registre GitHub (GHCR)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}   # fourni automatiquement par GitHub
+
+      - name: Publier les images
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          base="ghcr.io/${REPOSITORY,,}"          # GHCR exige des minuscules
+          for service in api dashboard; do
+            for tag in latest "${GITHUB_SHA::7}"; do
+              docker tag "churn-${service}:latest" "${base}-${service}:${tag}"
+              docker push "${base}-${service}:${tag}"
+            done
+          done
