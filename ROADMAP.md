@@ -12,9 +12,9 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 5 — Qualité & industrialisation |
-| **Étape actuelle** | 14. GitHub Actions CI/CD 🟡 (en cours) |
+| **Étape actuelle** | 14. GitHub Actions CI/CD 🟡 (réalisée, en attente de validation) |
 | **Prochaine étape** | 15. Finalisation & présentation |
-| **Avancement** | 13 étapes sur 14 réalisées (+ initialisation et refonte du dashboard) |
+| **Avancement** | 14 étapes sur 14 réalisées (+ initialisation et refonte du dashboard) ; reste la finalisation |
 
 ```
 Phase 0 ██ Initialisation             ✅
@@ -196,6 +196,7 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Livrable** : `docker compose up` démarre toute l'application
 
 ### Étape 14 · GitHub Actions CI/CD 🟡
+- **Résultats** : dépôt public https://github.com/SAMVELKA01/customer-churn-mlops · `.github/workflows/ci.yml` : ruff + 64 tests sous Linux, construction des images, démarrage réel et prédiction de contrôle, publication sur GHCR (`latest` + identifiant du commit) · badge dans le README
 - **Composants** :
   - Création du dépôt GitHub et premier `push`
   - `.github/workflows/ci.yml` : à chaque push / pull request → installation, `ruff`, `pytest` avec couverture
@@ -232,5 +233,5 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 10. FastAPI | 2026-11-14 | `0f98e82` |
 | 11. Streamlit Dashboard | 2026-11-15 | `0628d72` |
 | 12. Pytest | 2026-11-15 | `3a77c71` |
-| 11 bis. Refonte du dashboard | 2026-12-26 | (commit commun avec 13) |
-| 13. Docker | 2026-12-26 | (commit commun avec 11 bis) |
+| 11 bis. Refonte du dashboard | 2026-12-26 | `e7a6ba9` |
+| 13. Docker | 2026-12-26 | `e7a6ba9` |

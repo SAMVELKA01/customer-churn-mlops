@@ -4,6 +4,9 @@
 # =====================================================================
 FROM python:3.13-slim
 
+# Rattache l'image publiée (GHCR) au dépôt GitHub
+LABEL org.opencontainers.image.source=https://github.com/SAMVELKA01/customer-churn-mlops
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \

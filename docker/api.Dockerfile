@@ -6,6 +6,9 @@
 # 1. Point de départ : un Linux minimal avec Python 3.13 déjà installé
 FROM python:3.13-slim
 
+# Rattache l'image publiée (GHCR) au dépôt GitHub
+LABEL org.opencontainers.image.source=https://github.com/SAMVELKA01/customer-churn-mlops
+
 # 2. Réglages Python : pas de fichiers .pyc, logs affichés immédiatement
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \

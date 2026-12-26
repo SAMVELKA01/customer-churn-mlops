@@ -1,5 +1,7 @@
 # Customer Churn Prediction — ML & MLOps
 
+[![CI/CD](https://github.com/SAMVELKA01/customer-churn-mlops/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMVELKA01/customer-churn-mlops/actions/workflows/ci.yml)
+
 Prédire la probabilité qu'un client d'un opérateur télécom résilie son abonnement
 (`Churn = Yes`), puis industrialiser le modèle : suivi d'expériences, API, dashboard,
 tests, conteneurisation et CI/CD.
