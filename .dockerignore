@@ -1,0 +1,27 @@
+# Ce qui n'entre JAMAIS dans les images Docker (plus légères, plus sûres)
+.git
+.venv
+venv
+.claude
+.vscode
+.idea
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Données, expériences, notebooks : utiles pour entraîner, pas pour servir
+data
+mlruns
+mlartifacts
+mlflow.db
+notebooks
+reports
+tests
+
+# Secrets
+.env
+kaggle.json

@@ -1,0 +1,15 @@
+# Fins de ligne : Git stocke tous les fichiers texte avec des fins de ligne
+# Linux (LF). Indispensable pour les conteneurs Docker et la CI, qui tournent
+# sous Linux. Supprime aussi l'avertissement « LF will be replaced by CRLF ».
+* text=auto eol=lf
+
+# Scripts Windows : fins de ligne Windows
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+
+# Fichiers binaires : ne jamais toucher à leur contenu
+*.joblib binary
+*.parquet binary
+*.png binary
+*.jpg binary
+*.db binary

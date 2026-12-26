@@ -1,0 +1,32 @@
+# =====================================================================
+# Le « chef d'orchestre » : lance l'API et le dashboard ensemble.
+#
+#   docker compose up --build     construire les images et tout démarrer
+#   docker compose down           tout arrêter
+#
+# Puis ouvrir : http://localhost:8501 (dashboard) et http://localhost:8000/docs (API)
+# =====================================================================
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api.Dockerfile
+    image: churn-api:latest
+    ports:
+      - "8000:8000"   # port de ton PC : port du conteneur
+    restart: unless-stopped
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: docker/dashboard.Dockerfile
+    image: churn-dashboard:latest
+    ports:
+      - "8501:8501"
+    environment:
+      # Dans le réseau Docker, chaque service est joignable par son nom
+      CHURN_API_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy   # attendre que l'API ait chargé le modèle
+    restart: unless-stopped

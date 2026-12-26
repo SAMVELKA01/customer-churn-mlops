@@ -12,17 +12,17 @@ Elle est mise à jour à chaque étape validée.
 | | |
 |---|---|
 | **Phase actuelle** | Phase 5 — Qualité & industrialisation |
-| **Étape actuelle** | 13. Docker 🟡 (en cours) |
-| **Prochaine étape** | 14. GitHub Actions CI/CD (et refonte visuelle du dashboard avant déploiement) |
-| **Avancement** | 12 étapes sur 14 réalisées (+ initialisation) |
+| **Étape actuelle** | 14. GitHub Actions CI/CD 🟡 (en cours) |
+| **Prochaine étape** | 15. Finalisation & présentation |
+| **Avancement** | 13 étapes sur 14 réalisées (+ initialisation et refonte du dashboard) |
 
 ```
 Phase 0 ██ Initialisation             ✅
 Phase 1 ████████ Données               ✅ ✅ ✅ ✅
 Phase 2 ██████ Modélisation            ✅ ✅ ✅
 Phase 3 ████ Suivi & packaging         ✅ ✅
-Phase 4 ████ Mise à disposition        ✅ ✅ (+ refonte visuelle prévue)
-Phase 5 ██████ Qualité & industrialis. ✅ 🟡 ⬜     ◄── VOUS ÊTES ICI
+Phase 4 ████ Mise à disposition        ✅ ✅ (+ refonte visuelle ✅)
+Phase 5 ██████ Qualité & industrialis. ✅ ✅ 🟡     ◄── VOUS ÊTES ICI
 Phase 6 ██ Clôture                     ⬜
 ```
 
@@ -164,9 +164,10 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : séparation front (Streamlit) / back (API), communication HTTP
 - **Livrable** : dashboard utilisable par un non-développeur
 
-### Étape 11 bis · Refonte visuelle du dashboard ⬜ (prévue avant le déploiement)
+### Étape 11 bis · Refonte visuelle du dashboard ✅
+- **Résultats** : « ChurnSense » — Streamlit ultra amélioré : design system CSS esprit Tailwind (`app/style.css`), police Inter, thème clair, menu latéral 4 pages (`app/views/`), compteurs et apparitions animés, jauge et graphiques Plotly, formulaire guidé en 3 étapes avec profils d'exemple, page d'accueil alimentée par `app/assets/insights.json` (`python -m churn.insights`) · 64 tests
 - **Demande** : rendre le dashboard moderne et nettement plus beau avant de le déployer
-- **Forme** : à définir ensemble à la fin du projet (design, mise en page, graphiques)
+- **Forme** : décidée le 2026-11-18 — Streamlit (plutôt que Next.js), clair et épuré, menu latéral, jauge, KPIs, formulaire guidé, graphiques interactifs
 - **Contrainte** : garder `app/api_client.py` et les tests du dashboard (étape 12) à jour
 
 ---
@@ -183,7 +184,8 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : test unitaire, fixture, test d'intégration, couverture
 - **Livrable** : suite de tests verte, lançable en une commande
 
-### Étape 13 · Docker 🟡
+### Étape 13 · Docker ✅
+- **Résultats** : `docker compose up` lance 2 conteneurs sains (healthcheck) : `churn-api` (1,28 Go) et `churn-dashboard` (880 Mo) · dépendances séparées (`requirements-api.txt`, `requirements-dashboard.txt`) vérifiées par test · prédiction identique au PC (0,8391) · dashboard ↔ API via le réseau Docker (`http://api:8000`) · `.gitattributes` (fins de ligne LF)
 - **Prérequis** : installer **Docker Desktop + WSL2** (absent de la machine actuellement)
 - **Composants** :
   - `Dockerfile` de l'API (image légère, dépendances de production uniquement)
@@ -193,7 +195,7 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 - **Concepts** : image, conteneur, couche, réseau entre conteneurs
 - **Livrable** : `docker compose up` démarre toute l'application
 
-### Étape 14 · GitHub Actions CI/CD ⬜
+### Étape 14 · GitHub Actions CI/CD 🟡
 - **Composants** :
   - Création du dépôt GitHub et premier `push`
   - `.github/workflows/ci.yml` : à chaque push / pull request → installation, `ruff`, `pytest` avec couverture
@@ -229,4 +231,6 @@ Fil conducteur : **CSV brut → données propres → features → modèle → mo
 | 9. Model Serialization | 2026-11-14 | `d5134fd` |
 | 10. FastAPI | 2026-11-14 | `0f98e82` |
 | 11. Streamlit Dashboard | 2026-11-15 | `0628d72` |
-| 12. Pytest | 2026-11-15 | (ce commit) |
+| 12. Pytest | 2026-11-15 | `3a77c71` |
+| 11 bis. Refonte du dashboard | 2026-12-26 | (commit commun avec 13) |
+| 13. Docker | 2026-12-26 | (commit commun avec 11 bis) |

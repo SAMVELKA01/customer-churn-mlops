@@ -1,0 +1,15 @@
+# =====================================================================
+# Dépendances du conteneur API (Docker) — uniquement ce qu'il faut
+# pour SERVIR le modèle : pas de MLflow, pas de Streamlit, pas de graphiques.
+# Les versions DOIVENT être identiques à requirements.txt (le modèle a été
+# entraîné avec elles) : un test le vérifie (tests/test_requirements.py).
+# =====================================================================
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib==1.6.0
+shap==0.54.1
+fastapi==0.162.4
+uvicorn[standard]==0.54.0
+pydantic==2.14.3

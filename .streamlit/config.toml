@@ -1,0 +1,15 @@
+# Thème de base de Streamlit (complété par app/style.css)
+[theme]
+base = "light"
+primaryColor = "#2563eb"            # blue-600
+backgroundColor = "#f8fafc"         # slate-50
+secondaryBackgroundColor = "#ffffff"
+textColor = "#0f172a"               # slate-900
+font = "sans-serif"
+
+[client]
+toolbarMode = "minimal"             # masque le menu développeur
+showErrorDetails = false
+
+[browser]
+gatherUsageStats = false

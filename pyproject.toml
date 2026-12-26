@@ -31,3 +31,11 @@ target-version = "py311"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "W", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+# Le dashboard contient des gabarits HTML : on tolère des lignes longues
+"app/**/*.py" = ["E501"]
+
+[tool.ruff.lint.isort]
+# Nos propres modules (le dashboard importe api_client et ui depuis app/)
+known-first-party = ["churn", "api", "api_client", "ui"]

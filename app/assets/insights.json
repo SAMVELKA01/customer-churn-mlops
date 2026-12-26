@@ -1,0 +1,96 @@
+{
+  "n_customers": 7043,
+  "churn_rate": 0.2654,
+  "n_churned": 1869,
+  "median_monthly_charges": {
+    "stayed": 64.43,
+    "churned": 79.65
+  },
+  "median_tenure": {
+    "stayed": 38.0,
+    "churned": 10.0
+  },
+  "by_contract": [
+    {
+      "group": "Month-to-month",
+      "churn_rate": 0.4271,
+      "customers": 3875
+    },
+    {
+      "group": "One year",
+      "churn_rate": 0.1127,
+      "customers": 1473
+    },
+    {
+      "group": "Two year",
+      "churn_rate": 0.0283,
+      "customers": 1695
+    }
+  ],
+  "by_tenure": [
+    {
+      "group": "0-6 mois",
+      "churn_rate": 0.5294,
+      "customers": 1481
+    },
+    {
+      "group": "7-12 mois",
+      "churn_rate": 0.3589,
+      "customers": 705
+    },
+    {
+      "group": "13-24 mois",
+      "churn_rate": 0.2871,
+      "customers": 1024
+    },
+    {
+      "group": "25-48 mois",
+      "churn_rate": 0.2039,
+      "customers": 1594
+    },
+    {
+      "group": "49-72 mois",
+      "churn_rate": 0.0951,
+      "customers": 2239
+    }
+  ],
+  "by_internet": [
+    {
+      "group": "Fiber optic",
+      "churn_rate": 0.4189,
+      "customers": 3096
+    },
+    {
+      "group": "DSL",
+      "churn_rate": 0.1896,
+      "customers": 2421
+    },
+    {
+      "group": "No",
+      "churn_rate": 0.074,
+      "customers": 1526
+    }
+  ],
+  "by_payment": [
+    {
+      "group": "Electronic check",
+      "churn_rate": 0.4529,
+      "customers": 2365
+    },
+    {
+      "group": "Mailed check",
+      "churn_rate": 0.1911,
+      "customers": 1612
+    },
+    {
+      "group": "Bank transfer (automatic)",
+      "churn_rate": 0.1671,
+      "customers": 1544
+    },
+    {
+      "group": "Credit card (automatic)",
+      "churn_rate": 0.1524,
+      "customers": 1522
+    }
+  ]
+}

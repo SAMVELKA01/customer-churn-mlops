@@ -35,6 +35,7 @@ pydantic==2.14.3
 
 # --- Dashboard (appelle l'API via HTTP) ---
 streamlit==1.67.0
+plotly==7.1.0          # graphiques interactifs du dashboard
 requests==2.34.2
 
 # --- Configuration (fichier config.yaml) ---
